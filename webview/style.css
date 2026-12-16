@@ -1,0 +1,373 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  color: var(--vscode-foreground);
+  background: var(--vscode-sideBar-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---- tabs ----------------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px 6px 0;
+  border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border, var(--vscode-panel-border, transparent));
+  flex: none;
+  user-select: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 160px;
+  padding: 3px 4px 3px 8px;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  color: var(--vscode-tab-inactiveForeground, var(--vscode-foreground));
+  background: var(--vscode-tab-inactiveBackground, transparent);
+  border-bottom: 2px solid transparent;
+  opacity: 0.85;
+}
+
+.tab:hover {
+  background: var(--vscode-tab-hoverBackground, var(--vscode-list-hoverBackground));
+  opacity: 1;
+}
+
+.tab.is-active {
+  color: var(--vscode-tab-activeForeground, var(--vscode-foreground));
+  background: var(--vscode-tab-activeBackground, var(--vscode-editor-background));
+  border-bottom-color: var(--vscode-tab-activeBorderTop, var(--vscode-focusBorder));
+  opacity: 1;
+}
+
+.tab:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-close,
+.tab-add {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.tab-close {
+  padding: 1px 4px;
+  visibility: hidden;
+  opacity: 0.7;
+}
+
+.tab:hover .tab-close,
+.tab.is-active .tab-close {
+  visibility: visible;
+}
+
+.tab-close:hover,
+.tab-add:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+  opacity: 1;
+}
+
+.tab-add {
+  padding: 3px 8px;
+  font-size: 1.15em;
+  opacity: 0.8;
+}
+
+.tab.is-editing {
+  padding: 2px 4px;
+  cursor: default;
+}
+
+.tab.is-editing input {
+  font: inherit;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-focusBorder);
+  border-radius: 2px;
+  padding: 1px 4px;
+  outline: none;
+  max-width: 150px;
+}
+
+.tab.is-dragging {
+  opacity: 0.4;
+}
+
+.tab.drop-before {
+  box-shadow: inset 2px 0 0 var(--vscode-focusBorder);
+}
+
+.tab.drop-after {
+  box-shadow: inset -2px 0 0 var(--vscode-focusBorder);
+}
+
+/* ---- editor panes --------------------------------------------------------- */
+
+.panes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.note-pane {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 12px 40vh;
+  box-sizing: border-box;
+  cursor: text;
+}
+
+.note-pane[hidden] {
+  display: none;
+}
+
+.ProseMirror {
+  outline: none;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  caret-color: var(--vscode-editorCursor-foreground, var(--vscode-foreground));
+}
+
+.ProseMirror > * + * {
+  margin-top: 0.5em;
+}
+
+.ProseMirror p {
+  margin: 0;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4 {
+  line-height: 1.25;
+  margin: 0.8em 0 0.3em;
+  font-weight: 600;
+}
+
+.ProseMirror h1 { font-size: 1.5em; }
+.ProseMirror h2 { font-size: 1.3em; }
+.ProseMirror h3 { font-size: 1.15em; }
+.ProseMirror h4 { font-size: 1em; }
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.4em;
+  margin: 0.25em 0;
+}
+
+.ProseMirror a {
+  color: var(--vscode-textLink-foreground);
+}
+
+.ProseMirror code {
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.92em;
+  background: var(--vscode-textCodeBlock-background);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.ProseMirror pre {
+  font-family: var(--vscode-editor-font-family);
+  background: var(--vscode-textCodeBlock-background);
+  padding: 0.5em 0.75em;
+  border-radius: 4px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+
+.ProseMirror blockquote {
+  margin: 0.25em 0;
+  padding-left: 0.75em;
+  border-left: 3px solid var(--vscode-textBlockQuote-border);
+  color: var(--vscode-textBlockQuote-foreground, inherit);
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--vscode-panel-border, var(--vscode-foreground));
+  opacity: 0.5;
+}
+
+/* task lists */
+.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.2em;
+}
+
+.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+
+.ProseMirror ul[data-type='taskList'] li > label {
+  flex: none;
+  margin-top: 0.15em;
+  user-select: none;
+}
+
+.ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1;
+}
+
+.ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* placeholder */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--vscode-input-placeholderForeground);
+}
+
+/* ---- images --------------------------------------------------------------- */
+
+.note-image {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.4em 0;
+  line-height: 0;
+}
+
+.note-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+  border: 1px solid var(--vscode-widget-border, transparent);
+}
+
+.note-image.is-selected img {
+  outline: 2px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+.note-image-bar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  line-height: normal;
+  border-radius: 4px;
+  background: var(--vscode-editorWidget-background);
+  border: 1px solid var(--vscode-editorWidget-border, transparent);
+  box-shadow: 0 1px 4px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.note-image:hover .note-image-bar,
+.note-image.is-selected .note-image-bar {
+  opacity: 1;
+}
+
+.note-image-bar button {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.note-image-bar button:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+/* ---- misc ----------------------------------------------------------------- */
+
+.welcome {
+  padding: 16px 14px;
+  line-height: 1.5;
+}
+
+.welcome .hint {
+  opacity: 0.75;
+  font-size: 0.92em;
+}
+
+button.primary {
+  width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  cursor: pointer;
+}
+
+button.primary:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translate(-50%, 8px);
+  max-width: calc(100% - 24px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: var(--vscode-notifications-foreground, var(--vscode-foreground));
+  background: var(--vscode-notifications-background, var(--vscode-editorWidget-background));
+  border: 1px solid var(--vscode-notifications-border, var(--vscode-widget-border, transparent));
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

@@ -1,0 +1,166 @@
+{
+  "name": "sidebar-notes",
+  "displayName": "Sidebar Notes",
+  "description": "Markdown notes in the sidebar with tabs, remembered cursor positions and pasteable screenshots.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Notebooks",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In untrusted workspaces the notes folder is taken from User settings only.",
+      "restrictedConfigurations": [
+        "sidebarNotes.notesFolder",
+        "sidebarNotes.assetsFolder"
+      ]
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sidebarNotes",
+          "title": "Notes",
+          "icon": "media/notes.svg"
+        }
+      ]
+    },
+    "views": {
+      "sidebarNotes": [
+        {
+          "id": "sidebarNotes.view",
+          "name": "Notes",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sidebarNotes.newNote",
+        "title": "New Note",
+        "category": "Sidebar Notes",
+        "icon": "$(add)"
+      },
+      {
+        "command": "sidebarNotes.chooseFolder",
+        "title": "Choose Notes Folder…",
+        "category": "Sidebar Notes",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "sidebarNotes.renameNote",
+        "title": "Rename Current Note",
+        "category": "Sidebar Notes"
+      },
+      {
+        "command": "sidebarNotes.deleteNote",
+        "title": "Delete Current Note",
+        "category": "Sidebar Notes"
+      },
+      {
+        "command": "sidebarNotes.openFolder",
+        "title": "Reveal Notes Folder in OS",
+        "category": "Sidebar Notes"
+      },
+      {
+        "command": "sidebarNotes.openNoteInEditor",
+        "title": "Open Current Note as Markdown File",
+        "category": "Sidebar Notes",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sidebarNotes.newNote",
+          "when": "view == sidebarNotes.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sidebarNotes.openNoteInEditor",
+          "when": "view == sidebarNotes.view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sidebarNotes.chooseFolder",
+          "when": "view == sidebarNotes.view",
+          "group": "navigation@3"
+        },
+        {
+          "command": "sidebarNotes.renameNote",
+          "when": "view == sidebarNotes.view",
+          "group": "1_note@1"
+        },
+        {
+          "command": "sidebarNotes.deleteNote",
+          "when": "view == sidebarNotes.view",
+          "group": "1_note@2"
+        },
+        {
+          "command": "sidebarNotes.openFolder",
+          "when": "view == sidebarNotes.view",
+          "group": "2_folder@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Sidebar Notes",
+      "properties": {
+        "sidebarNotes.notesFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "markdownDescription": "Folder containing the note files (`*.md`). Supports `~`, `${userHome}` and `${workspaceFolder}`. Set it in User settings for one global folder, or in Workspace settings to override per project."
+        },
+        "sidebarNotes.assetsFolder": {
+          "type": "string",
+          "default": "assets",
+          "scope": "window",
+          "markdownDescription": "Sub-folder of the notes folder where pasted images are stored."
+        },
+        "sidebarNotes.autosaveDelayMs": {
+          "type": "number",
+          "default": 500,
+          "minimum": 100,
+          "scope": "window",
+          "markdownDescription": "Delay in milliseconds after the last keystroke before a note is saved."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run typecheck && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p webview",
+    "test": "vitest run",
+    "package": "npm run typecheck && vsce package --skip-license --allow-missing-repository",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-list": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/markdown": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
