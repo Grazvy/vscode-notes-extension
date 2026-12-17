@@ -19,7 +19,7 @@ await esbuild.build({
   logLevel: 'warning',
 });
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-vscode-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nsm-vscode-'));
 // Use a locally installed VS Code if given (VSCODE_EXECUTABLE), otherwise download one.
 const vscodeExecutablePath = process.env.VSCODE_EXECUTABLE || undefined;
 try {

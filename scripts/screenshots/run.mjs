@@ -80,7 +80,7 @@ git fetch && git rebase origin/main
 
 // ---- setup --------------------------------------------------------------------
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-shots-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nsm-shots-'));
 const ipc = path.join(tmp, 'ipc');
 const notesDir = path.join(tmp, 'notes');
 fs.mkdirSync(ipc);
