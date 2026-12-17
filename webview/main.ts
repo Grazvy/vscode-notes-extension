@@ -3,6 +3,7 @@ import { getImageResolver, setImageNodeView, setImageResolver } from './extensio
 import { createImageNodeView } from './imageView';
 import { NoteEditor, type EditorHost } from './noteEditor';
 import { TabBar } from './tabs';
+import { installTooltips } from './tooltip';
 
 declare function acquireVsCodeApi(): { postMessage(msg: unknown): void };
 const vscode = acquireVsCodeApi();
@@ -356,4 +357,5 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('beforeunload', flushAll);
 
+installTooltips();
 post({ type: 'ready' });

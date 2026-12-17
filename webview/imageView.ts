@@ -1,6 +1,7 @@
 import type { NodeViewRenderer } from '@tiptap/core';
 import type { Node as PMNode } from '@tiptap/pm/model';
 import { getImageResolver } from './extensions';
+import { setTooltip } from './tooltip';
 
 export interface ImageActions {
   copy(src: string): void;
@@ -32,7 +33,7 @@ export function createImageNodeView(actions: ImageActions): NodeViewRenderer {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.textContent = label;
-      btn.title = title;
+      setTooltip(btn, title);
       // Don't move the editor selection when pressing a toolbar button.
       btn.addEventListener('mousedown', (e) => e.preventDefault());
       btn.addEventListener('click', (e) => {
@@ -54,7 +55,6 @@ export function createImageNodeView(actions: ImageActions): NodeViewRenderer {
         img.src = display;
       }
       img.alt = (n.attrs.alt as string | null) ?? '';
-      img.title = (n.attrs.title as string | null) ?? src;
     };
     apply(node);
 

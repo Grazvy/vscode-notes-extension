@@ -187,4 +187,27 @@ describe('webview', () => {
     expect(i).toBeGreaterThan(-1);
     expect(j).toBeGreaterThan(i);
   });
+
+  it('shows fast tooltips on the tab bar buttons', async () => {
+    send(init());
+    const add = document.querySelector('.tab-add') as HTMLElement;
+    expect(add.getAttribute('title')).toBeNull();
+    const tip = document.querySelector('.tooltip') as HTMLElement;
+    add.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    expect(tip.classList.contains('is-visible')).toBe(false);
+    await new Promise((r) => setTimeout(r, 250));
+    expect(tip.classList.contains('is-visible')).toBe(true);
+    expect(tip.textContent).toBe('New note');
+
+    // Moving to a neighbouring button switches instantly.
+    const tab = document.querySelector('.tab') as HTMLElement;
+    tab.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    await tick();
+    expect(tip.classList.contains('is-visible')).toBe(true);
+    expect(tip.textContent).toContain('Double-click to rename');
+
+    // Leaving the webview hides it.
+    tab.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: null }));
+    expect(tip.classList.contains('is-visible')).toBe(false);
+  });
 });

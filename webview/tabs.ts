@@ -1,4 +1,5 @@
 import type { NoteInfo } from '../src/protocol';
+import { setTooltip } from './tooltip';
 
 export interface TabCallbacks {
   select(id: string): void;
@@ -53,7 +54,7 @@ export class TabBar {
       const add = document.createElement('button');
       add.type = 'button';
       add.className = 'tab-add';
-      add.title = 'New note';
+      setTooltip(add, 'New note');
       add.textContent = '+';
       add.addEventListener('click', () => this.startCreate());
       this.el.appendChild(add);
@@ -79,7 +80,7 @@ export class TabBar {
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-selected', String(note.id === this.activeId));
     tab.tabIndex = 0;
-    tab.title = `${note.name}\nDouble-click to rename · drag to reorder`;
+    setTooltip(tab, `${note.name}\nDouble-click to rename · drag to reorder`, note.name);
     tab.draggable = true;
     tab.dataset.id = note.id;
 
@@ -91,7 +92,7 @@ export class TabBar {
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'tab-close';
-    close.title = `Delete "${note.name}"`;
+    setTooltip(close, `Delete "${note.name}"`);
     close.textContent = '×';
     close.addEventListener('click', (e) => {
       e.stopPropagation();

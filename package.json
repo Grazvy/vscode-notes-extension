@@ -142,9 +142,10 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p webview",
     "test": "vitest run",
-    "package": "npm run typecheck && vsce package --skip-license --allow-missing-repository",
+    "package": "npm run typecheck && vsce package --skip-license --allow-missing-repository --no-rewrite-relative-links",
     "vscode:prepublish": "node esbuild.mjs --production",
-    "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs"
+    "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs",
+    "screenshots": "node esbuild.mjs && node scripts/screenshots/run.mjs"
   },
   "devDependencies": {
     "@tiptap/core": "^3.35.2",

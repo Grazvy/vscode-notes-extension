@@ -40,9 +40,9 @@ button {
 .tab {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   max-width: 160px;
-  padding: 3px 4px 3px 8px;
+  padding: 3px 2px 3px 8px;
   border-radius: 4px 4px 0 0;
   cursor: pointer;
   color: var(--vscode-tab-inactiveForeground, var(--vscode-foreground));
@@ -84,7 +84,10 @@ button {
 }
 
 .tab-close {
-  padding: 1px 4px;
+  width: 16px;
+  padding: 1px 0;
+  margin-left: 2px;
+  text-align: center;
   visibility: hidden;
   opacity: 0.7;
 }
@@ -370,4 +373,28 @@ button.primary:hover {
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: 260px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 0.92em;
+  line-height: 1.4;
+  white-space: pre-line;
+  pointer-events: none;
+  color: var(--vscode-editorHoverWidget-foreground, var(--vscode-foreground));
+  background: var(--vscode-editorHoverWidget-background, var(--vscode-editorWidget-background));
+  border: 1px solid var(--vscode-editorHoverWidget-border, var(--vscode-widget-border, transparent));
+  box-shadow: 0 2px 6px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.08s;
+}
+
+.tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
 }
