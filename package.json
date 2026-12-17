@@ -1,17 +1,44 @@
 {
-  "name": "sidebar-notes",
-  "displayName": "Sidebar Notes",
-  "description": "Markdown notes in the sidebar with tabs, remembered cursor positions and pasteable screenshots.",
+  "name": "side-notes",
+  "displayName": "Notes - Sidebar Markdown",
+  "description": "Quick notes and to-dos in the sidebar: Markdown tabs saved as plain files, with screenshot paste.",
   "version": "0.1.0",
-  "publisher": "local",
-  "private": true,
+  "publisher": "Grazvy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Grazvy/vscode-notes-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Grazvy/vscode-notes-extension/issues"
+  },
+  "homepage": "https://github.com/Grazvy/vscode-notes-extension#readme",
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Notebooks",
     "Other"
   ],
+  "keywords": [
+    "notes",
+    "notepad",
+    "scratchpad",
+    "quick notes",
+    "sticky notes",
+    "sidebar",
+    "markdown",
+    "markdown editor",
+    "wysiwyg",
+    "todo",
+    "checklist",
+    "journal",
+    "memo",
+    "jot",
+    "screenshot",
+    "paste image",
+    "tabs"
+  ],
+  "icon": "media/icon.png",
   "main": "./dist/extension.js",
   "activationEvents": [],
   "capabilities": {
@@ -19,8 +46,8 @@
       "supported": "limited",
       "description": "In untrusted workspaces the notes folder is taken from User settings only.",
       "restrictedConfigurations": [
-        "sidebarNotes.notesFolder",
-        "sidebarNotes.assetsFolder"
+        "sideNotes.notesFolder",
+        "sideNotes.assetsFolder"
       ]
     }
   },
@@ -28,16 +55,16 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "sidebarNotes",
+          "id": "sideNotes",
           "title": "Notes",
           "icon": "media/notes.svg"
         }
       ]
     },
     "views": {
-      "sidebarNotes": [
+      "sideNotes": [
         {
-          "id": "sidebarNotes.view",
+          "id": "sideNotes.view",
           "name": "Notes",
           "type": "webview"
         }
@@ -45,100 +72,100 @@
     },
     "commands": [
       {
-        "command": "sidebarNotes.newNote",
+        "command": "sideNotes.newNote",
         "title": "New Note",
-        "category": "Sidebar Notes",
+        "category": "Notes",
         "icon": "$(add)"
       },
       {
-        "command": "sidebarNotes.toggleHelp",
+        "command": "sideNotes.toggleHelp",
         "title": "Markdown Cheat Sheet",
-        "category": "Sidebar Notes",
+        "category": "Notes",
         "icon": "$(markdown)"
       },
       {
-        "command": "sidebarNotes.chooseFolder",
+        "command": "sideNotes.chooseFolder",
         "title": "Choose Notes Folder…",
-        "category": "Sidebar Notes",
+        "category": "Notes",
         "icon": "$(folder-opened)"
       },
       {
-        "command": "sidebarNotes.renameNote",
+        "command": "sideNotes.renameNote",
         "title": "Rename Current Note",
-        "category": "Sidebar Notes"
+        "category": "Notes"
       },
       {
-        "command": "sidebarNotes.deleteNote",
+        "command": "sideNotes.deleteNote",
         "title": "Delete Current Note",
-        "category": "Sidebar Notes"
+        "category": "Notes"
       },
       {
-        "command": "sidebarNotes.openFolder",
+        "command": "sideNotes.openFolder",
         "title": "Reveal Notes Folder in OS",
-        "category": "Sidebar Notes"
+        "category": "Notes"
       },
       {
-        "command": "sidebarNotes.openNoteInEditor",
+        "command": "sideNotes.openNoteInEditor",
         "title": "Open Current Note as Markdown File",
-        "category": "Sidebar Notes",
+        "category": "Notes",
         "icon": "$(go-to-file)"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "sidebarNotes.newNote",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.newNote",
+          "when": "view == sideNotes.view",
           "group": "navigation@1"
         },
         {
-          "command": "sidebarNotes.toggleHelp",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.toggleHelp",
+          "when": "view == sideNotes.view",
           "group": "navigation@2"
         },
         {
-          "command": "sidebarNotes.openNoteInEditor",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.openNoteInEditor",
+          "when": "view == sideNotes.view",
           "group": "navigation@3"
         },
         {
-          "command": "sidebarNotes.chooseFolder",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.chooseFolder",
+          "when": "view == sideNotes.view",
           "group": "navigation@4"
         },
         {
-          "command": "sidebarNotes.renameNote",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.renameNote",
+          "when": "view == sideNotes.view",
           "group": "1_note@1"
         },
         {
-          "command": "sidebarNotes.deleteNote",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.deleteNote",
+          "when": "view == sideNotes.view",
           "group": "1_note@2"
         },
         {
-          "command": "sidebarNotes.openFolder",
-          "when": "view == sidebarNotes.view",
+          "command": "sideNotes.openFolder",
+          "when": "view == sideNotes.view",
           "group": "2_folder@1"
         }
       ]
     },
     "configuration": {
-      "title": "Sidebar Notes",
+      "title": "Notes - Sidebar Markdown",
       "properties": {
-        "sidebarNotes.notesFolder": {
+        "sideNotes.notesFolder": {
           "type": "string",
           "default": "",
           "scope": "window",
           "markdownDescription": "Folder containing the note files (`*.md`). Supports `~`, `${userHome}` and `${workspaceFolder}`. Set it in User settings for one global folder, or in Workspace settings to override per project."
         },
-        "sidebarNotes.assetsFolder": {
+        "sideNotes.assetsFolder": {
           "type": "string",
           "default": "assets",
           "scope": "window",
           "markdownDescription": "Sub-folder of the notes folder where pasted images are stored."
         },
-        "sidebarNotes.autosaveDelayMs": {
+        "sideNotes.autosaveDelayMs": {
           "type": "number",
           "default": 500,
           "minimum": 100,
@@ -153,10 +180,11 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p webview",
     "test": "vitest run",
-    "package": "npm run typecheck && vsce package --skip-license --allow-missing-repository --no-rewrite-relative-links",
+    "package": "npm run typecheck && vsce package",
     "vscode:prepublish": "node esbuild.mjs --production",
     "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs",
-    "screenshots": "node esbuild.mjs && node scripts/screenshots/run.mjs"
+    "screenshots": "node esbuild.mjs && node scripts/screenshots/run.mjs",
+    "publish": "npm run typecheck && vsce publish"
   },
   "devDependencies": {
     "@tiptap/core": "^3.35.2",

@@ -1,6 +1,6 @@
 # Development
 
-How Sidebar Notes is built, tested and packaged. For what the extension does, see the [README](README.md).
+How Notes - Sidebar Markdown is built, tested and packaged. For what the extension does, see the [README](README.md).
 
 This extension builds on [Quick Notes](https://github.com/canderis/vscode-quick-notes-plugin). That extension shows one textarea whose content is kept in `globalState`.
 
@@ -130,7 +130,7 @@ When note files are created or deleted outside the extension, the tab list updat
 
 - The webview CSP allows only scripts carrying the per-load nonce, plus images and fetches from the webview resource origin.
 - The host validates every note id: it must be a plain `*.md` file name. It also validates every image path: it must be relative, and contain no `..` segment either as written or after URL-decoding. Only then does it touch the disk.
-- `sidebarNotes.notesFolder` and `sidebarNotes.assetsFolder` are restricted in untrusted workspaces. A cloned repository therefore can't change where notes are written.
+- `sideNotes.notesFolder` and `sideNotes.assetsFolder` are restricted in untrusted workspaces. A cloned repository therefore can't change where notes are written.
 
 ## Tests
 

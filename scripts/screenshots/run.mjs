@@ -80,7 +80,7 @@ git fetch && git rebase origin/main
 
 // ---- setup --------------------------------------------------------------------
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-shots-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-shots-'));
 const ipc = path.join(tmp, 'ipc');
 const notesDir = path.join(tmp, 'notes');
 fs.mkdirSync(ipc);
@@ -110,7 +110,7 @@ fs.writeFileSync(
       'telemetry.telemetryLevel': 'off',
       'extensions.ignoreRecommendations': true,
       'security.workspace.trust.enabled': false,
-      'sidebarNotes.notesFolder': notesDir,
+      'sideNotes.notesFolder': notesDir,
     },
     null,
     2,
@@ -318,7 +318,7 @@ try {
   });
 
   // 2. Open the notes sidebar and make it a little wider.
-  await rpc({ op: 'command', command: 'sidebarNotes.view.focus' });
+  await rpc({ op: 'command', command: 'sideNotes.view.focus' });
   await sleep(800);
   {
     // Drag the sash between the sidebar and the editor to widen the sidebar.
@@ -381,7 +381,7 @@ try {
 
   // 6. The Markdown cheat sheet, opened from the view's title bar.
   await parkMouse(editor);
-  await rpc({ op: 'command', command: 'sidebarNotes.toggleHelp' });
+  await rpc({ op: 'command', command: 'sideNotes.toggleHelp' });
   await sleep(500);
   {
     const sb = await rectOf('.part.sidebar');
@@ -393,7 +393,7 @@ try {
       height: Math.min(sb.height, Math.round(helpRect.y + helpRect.height + 16 - sb.y)),
     });
   }
-  await rpc({ op: 'command', command: 'sidebarNotes.toggleHelp' });
+  await rpc({ op: 'command', command: 'sideNotes.toggleHelp' });
 
   // 7. Light theme.
   await parkMouse(editor);

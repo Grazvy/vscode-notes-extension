@@ -7,7 +7,7 @@ interface FolderState {
   positions: Record<string, NotePosition>;
 }
 
-const KEY_PREFIX = 'sidebarNotes.folderState:';
+const KEY_PREFIX = 'sideNotes.folderState:';
 
 /**
  * Per-folder UI state (tab order, active tab, cursor/scroll position per note),

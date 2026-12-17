@@ -47,11 +47,11 @@ function copyMac(file: string, ext: string): Promise<void> {
 function copyWindows(file: string): Promise<void> {
   const script =
     'Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; ' +
-    '$img = [System.Drawing.Image]::FromFile($env:SIDEBAR_NOTES_IMAGE); ' +
+    '$img = [System.Drawing.Image]::FromFile($env:SIDE_NOTES_IMAGE); ' +
     '[System.Windows.Forms.Clipboard]::SetImage($img); $img.Dispose()';
   return run('powershell.exe', ['-NoProfile', '-NonInteractive', '-STA', '-Command', script], {
     ...process.env,
-    SIDEBAR_NOTES_IMAGE: file,
+    SIDE_NOTES_IMAGE: file,
   });
 }
 

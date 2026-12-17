@@ -1,4 +1,4 @@
-# Sidebar Notes
+# Notes - Sidebar Markdown
 
 **Notes that sit next to your code, with tabs, plain Markdown files and screenshots you can paste.**
 
@@ -28,11 +28,11 @@
 
 | Setting | What it does |
 |---|---|
-| `sidebarNotes.notesFolder` | Where your notes live. Set it in User settings to use one folder everywhere, or in Workspace settings to give a project its own notes. |
-| `sidebarNotes.assetsFolder` | The sub-folder for pasted images. Default: `assets`. |
-| `sidebarNotes.autosaveDelayMs` | How long after your last keystroke a note is saved. Default: `500` ms. |
+| `sideNotes.notesFolder` | Where your notes live. Set it in User settings to use one folder everywhere, or in Workspace settings to give a project its own notes. |
+| `sideNotes.assetsFolder` | The sub-folder for pasted images. Default: `assets`. |
+| `sideNotes.autosaveDelayMs` | How long after your last keystroke a note is saved. Default: `500` ms. |
 
-![Sidebar Notes with the light theme](docs/images/features-light.png)
+![Notes - Sidebar Markdown with the light theme](docs/images/features-light.png)
 
 ---
 

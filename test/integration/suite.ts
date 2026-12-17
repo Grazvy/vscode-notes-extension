@@ -26,27 +26,27 @@ const tests: [string, () => Promise<void>][] = [];
 const test = (name: string, fn: () => Promise<void>) => tests.push([name, fn]);
 
 test('extension activates and creates a default note in the configured folder', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-it-'));
-  await vscode.workspace.getConfiguration('sidebarNotes').update('notesFolder', dir, vscode.ConfigurationTarget.Global);
-  await vscode.commands.executeCommand('sidebarNotes.view.focus');
-  const ext = vscode.extensions.all.find((e) => e.packageJSON.name === 'sidebar-notes');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-it-'));
+  await vscode.workspace.getConfiguration('sideNotes').update('notesFolder', dir, vscode.ConfigurationTarget.Global);
+  await vscode.commands.executeCommand('sideNotes.view.focus');
+  const ext = vscode.extensions.all.find((e) => e.packageJSON.name === 'side-notes');
   assert.ok(ext, 'extension found');
   await until(() => ext.isActive, 'activation');
   await until(() => fs.existsSync(path.join(dir, 'Notes.md')), 'default Notes.md');
 
   // Switching the folder re-initialises the view in the new folder.
-  const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-it2-'));
-  await vscode.workspace.getConfiguration('sidebarNotes').update('notesFolder', dir2, vscode.ConfigurationTarget.Global);
+  const dir2 = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-it2-'));
+  await vscode.workspace.getConfiguration('sideNotes').update('notesFolder', dir2, vscode.ConfigurationTarget.Global);
   await until(() => fs.existsSync(path.join(dir2, 'Notes.md')), 'Notes.md in the new folder');
 
   const cmds = await vscode.commands.getCommands(true);
   for (const c of ['newNote', 'renameNote', 'deleteNote', 'chooseFolder', 'openFolder', 'openNoteInEditor']) {
-    assert.ok(cmds.includes(`sidebarNotes.${c}`), `command ${c} registered`);
+    assert.ok(cmds.includes(`sideNotes.${c}`), `command ${c} registered`);
   }
 });
 
 test('store: create, write, rename, delete, list', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-store-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-store-'));
   const store = new NotesStore(dir, 'assets');
   try {
     await store.ensureFolder();
@@ -67,7 +67,7 @@ test('store: create, write, rename, delete, list', async () => {
 });
 
 test('store: saves images into assets/ and rejects path traversal', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-img-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-img-'));
   const store = new NotesStore(dir, 'assets');
   try {
     await store.ensureFolder();
@@ -88,7 +88,7 @@ test('store: saves images into assets/ and rejects path traversal', async () => 
 });
 
 test('store: reports external edits but not its own writes', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sidebar-notes-watch-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'side-notes-watch-'));
   const store = new NotesStore(dir, 'assets');
   const events: { id: string; content: string }[] = [];
   store.onDidChangeNote((e) => events.push(e));

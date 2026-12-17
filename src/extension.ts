@@ -15,22 +15,22 @@ export function activate(context: vscode.ExtensionContext): void {
       webviewOptions: { retainContextWhenHidden: true },
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('sidebarNotes')) {
+      if (e.affectsConfiguration('sideNotes')) {
         void provider.reload();
       }
     }),
     vscode.workspace.onDidChangeWorkspaceFolders(() => {
-      const folder = vscode.workspace.getConfiguration('sidebarNotes').get<string>('notesFolder') ?? '';
+      const folder = vscode.workspace.getConfiguration('sideNotes').get<string>('notesFolder') ?? '';
       if (folder.includes('${workspaceFolder}')) {
         void provider.reload();
       }
     }),
-    vscode.commands.registerCommand('sidebarNotes.newNote', () => provider.runCommand('newNote')),
-    vscode.commands.registerCommand('sidebarNotes.renameNote', () => provider.runCommand('renameNote')),
-    vscode.commands.registerCommand('sidebarNotes.deleteNote', () => provider.runCommand('deleteNote')),
-    vscode.commands.registerCommand('sidebarNotes.toggleHelp', () => provider.runCommand('toggleHelp')),
-    vscode.commands.registerCommand('sidebarNotes.chooseFolder', () => chooseFolder(provider)),
-    vscode.commands.registerCommand('sidebarNotes.openFolder', async () => {
+    vscode.commands.registerCommand('sideNotes.newNote', () => provider.runCommand('newNote')),
+    vscode.commands.registerCommand('sideNotes.renameNote', () => provider.runCommand('renameNote')),
+    vscode.commands.registerCommand('sideNotes.deleteNote', () => provider.runCommand('deleteNote')),
+    vscode.commands.registerCommand('sideNotes.toggleHelp', () => provider.runCommand('toggleHelp')),
+    vscode.commands.registerCommand('sideNotes.chooseFolder', () => chooseFolder(provider)),
+    vscode.commands.registerCommand('sideNotes.openFolder', async () => {
       const uri = provider.notesFolderUri;
       if (uri) {
         await vscode.env.openExternal(uri);
@@ -38,7 +38,7 @@ export function activate(context: vscode.ExtensionContext): void {
         void vscode.window.showInformationMessage('No notes folder is configured.');
       }
     }),
-    vscode.commands.registerCommand('sidebarNotes.openNoteInEditor', async () => {
+    vscode.commands.registerCommand('sideNotes.openNoteInEditor', async () => {
       const uri = provider.activeNoteUri;
       if (uri) {
         await vscode.commands.executeCommand('vscode.open', uri);
@@ -65,7 +65,7 @@ async function chooseFolder(provider: NotesViewProvider): Promise<void> {
     return;
   }
 
-  const config = vscode.workspace.getConfiguration('sidebarNotes');
+  const config = vscode.workspace.getConfiguration('sideNotes');
   let target = vscode.ConfigurationTarget.Global;
   if (vscode.workspace.workspaceFolders?.length) {
     const inspected = config.inspect<string>('notesFolder');

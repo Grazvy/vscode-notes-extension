@@ -10,7 +10,7 @@ import type { HostCommand, HostMessage, NoteInfo, WebviewMessage } from './proto
 const DEFAULT_NOTE_NAME = 'Notes';
 
 export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Disposable {
-  static readonly viewId = 'sidebarNotes.view';
+  static readonly viewId = 'sideNotes.view';
 
   private view: vscode.WebviewView | undefined;
   private webviewReady = false;
@@ -59,7 +59,7 @@ export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Dis
     if (!this.store) {
       void vscode.window.showInformationMessage('Choose a notes folder first.', 'Choose Folder…').then((choice) => {
         if (choice) {
-          void vscode.commands.executeCommand('sidebarNotes.chooseFolder');
+          void vscode.commands.executeCommand('sideNotes.chooseFolder');
         }
       });
       return;
@@ -79,7 +79,7 @@ export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Dis
     this.view = view;
     view.webview.onDidReceiveMessage((msg: WebviewMessage) => {
       this.handleMessage(msg).catch((err: unknown) => {
-        void vscode.window.showErrorMessage(`Sidebar Notes: ${errorMessage(err)}`);
+        void vscode.window.showErrorMessage(`Notes: ${errorMessage(err)}`);
       });
     });
     view.onDidDispose(() => {
@@ -93,7 +93,7 @@ export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Dis
 
   private loadStore(): void {
     this.disposeStore();
-    const config = vscode.workspace.getConfiguration('sidebarNotes');
+    const config = vscode.workspace.getConfiguration('sideNotes');
     const resolved = resolveNotesFolder(config.get<string>('notesFolder'), {
       home: os.homedir(),
       workspaceFolder: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
@@ -221,7 +221,7 @@ export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Dis
     if (!this.activeId || !notes.some((n) => n.id === this.activeId)) {
       this.activeId = notes[0]?.id;
     }
-    const config = vscode.workspace.getConfiguration('sidebarNotes');
+    const config = vscode.workspace.getConfiguration('sideNotes');
     this.post({
       type: 'init',
       state: 'ready',
@@ -264,10 +264,10 @@ export class NotesViewProvider implements vscode.WebviewViewProvider, vscode.Dis
         this.flushWaiters.get(msg.requestId)?.();
         return;
       case 'chooseFolder':
-        await vscode.commands.executeCommand('sidebarNotes.chooseFolder');
+        await vscode.commands.executeCommand('sideNotes.chooseFolder');
         return;
       case 'error':
-        void vscode.window.showErrorMessage(`Sidebar Notes: ${msg.message}`);
+        void vscode.window.showErrorMessage(`Notes: ${msg.message}`);
         return;
     }
 
