@@ -75,6 +75,7 @@ The two sides talk through `postMessage`. Every message type is defined in [`src
   - click × to delete it
   - click + to add a note
   - drag tabs to reorder them
+- **`help.ts`** is the Markdown cheat sheet overlay, opened with the **M↓** title-bar button. Every entry lists what typing it must produce, and `test/help.test.ts` types each one into a real editor, so the sheet can't promise a shortcut the editor doesn't support.
 - **`tooltip.ts`** provides fast custom tooltips through `data-tooltip`. The browser's own `title` tooltip waits about a second and can't be styled.
 
 ## Key behaviours
@@ -137,6 +138,7 @@ When note files are created or deleted outside the extension, the tab list updat
 |---|---|---|
 | `test/paths.test.ts` | `npm test` | Folder resolution, name sanitising, id and path validation, image file names, tab order |
 | `test/markdown.test.ts` | `npm test` | Markdown round trip (headings, task lists, links, code, images); relative image paths when shown through webview URLs |
+| `test/help.test.ts` | `npm test` | Every cheat-sheet shortcut, typed into a real editor, produces the documented Markdown |
 | `test/webview.test.ts` | `npm test` | The real webview code in jsdom, driven through the message protocol: loading, tab switching, autosave and flush, position restore, edits made outside the extension, rename/create/delete, tooltips |
 | `test/integration/suite.ts` | `npm run test:integration` | Inside VS Code: activation, creating the default note, switching folders, command registration, the real file store, saving images, path traversal, the file watcher |
 

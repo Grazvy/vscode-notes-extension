@@ -51,6 +51,12 @@
         "icon": "$(add)"
       },
       {
+        "command": "sidebarNotes.toggleHelp",
+        "title": "Markdown Cheat Sheet",
+        "category": "Sidebar Notes",
+        "icon": "$(markdown)"
+      },
+      {
         "command": "sidebarNotes.chooseFolder",
         "title": "Choose Notes Folder…",
         "category": "Sidebar Notes",
@@ -86,14 +92,19 @@
           "group": "navigation@1"
         },
         {
-          "command": "sidebarNotes.openNoteInEditor",
+          "command": "sidebarNotes.toggleHelp",
           "when": "view == sidebarNotes.view",
           "group": "navigation@2"
         },
         {
-          "command": "sidebarNotes.chooseFolder",
+          "command": "sidebarNotes.openNoteInEditor",
           "when": "view == sidebarNotes.view",
           "group": "navigation@3"
+        },
+        {
+          "command": "sidebarNotes.chooseFolder",
+          "when": "view == sidebarNotes.view",
+          "group": "navigation@4"
         },
         {
           "command": "sidebarNotes.renameNote",

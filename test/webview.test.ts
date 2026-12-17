@@ -210,4 +210,15 @@ describe('webview', () => {
     tab.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: null }));
     expect(tip.classList.contains('is-visible')).toBe(false);
   });
+
+  it('toggles the markdown cheat sheet from the host command', async () => {
+    send(init());
+    const help = document.querySelector('.help') as HTMLElement;
+    expect(help.hidden).toBe(true);
+    send({ type: 'command', command: 'toggleHelp' });
+    expect(help.hidden).toBe(false);
+    expect(help.textContent).toContain('**bold**');
+    send({ type: 'command', command: 'toggleHelp' });
+    expect(help.hidden).toBe(true);
+  });
 });

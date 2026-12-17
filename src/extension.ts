@@ -28,6 +28,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('sidebarNotes.newNote', () => provider.runCommand('newNote')),
     vscode.commands.registerCommand('sidebarNotes.renameNote', () => provider.runCommand('renameNote')),
     vscode.commands.registerCommand('sidebarNotes.deleteNote', () => provider.runCommand('deleteNote')),
+    vscode.commands.registerCommand('sidebarNotes.toggleHelp', () => provider.runCommand('toggleHelp')),
     vscode.commands.registerCommand('sidebarNotes.chooseFolder', () => chooseFolder(provider)),
     vscode.commands.registerCommand('sidebarNotes.openFolder', async () => {
       const uri = provider.notesFolderUri;

@@ -14,7 +14,7 @@ export interface NotePosition {
   scrollTop: number;
 }
 
-export type HostCommand = 'newNote' | 'renameNote' | 'deleteNote';
+export type HostCommand = 'newNote' | 'renameNote' | 'deleteNote' | 'toggleHelp';
 
 // ---- host -> webview ------------------------------------------------------
 

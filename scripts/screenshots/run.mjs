@@ -265,10 +265,19 @@ async function parkMouse(editor, leaveNotes = true) {
   }
 }
 
+/** Clicks a tab until it is really active (the tab strip may re-render while new notes appear). */
 async function selectTab(name) {
-  const tab = await notesElementRect('.tab', name);
-  await click(tab.x + tab.width / 2, tab.y + tab.height / 2);
-  await sleep(1000);
+  const isActive = async () =>
+    (await evalNotes(`(doc) => doc.querySelector('.tab.is-active .tab-label')?.textContent`))?.value === name;
+  for (let attempt = 0; attempt < 5 && !(await isActive()); attempt++) {
+    const tab = await notesElementRect('.tab', name);
+    await click(tab.x + tab.width / 2, tab.y + tab.height / 2);
+    await sleep(600);
+  }
+  if (!(await isActive())) {
+    throw new Error(`Could not select the "${name}" tab`);
+  }
+  await sleep(400);
 }
 
 async function capture(file, clip, scale = 1) {
@@ -370,7 +379,23 @@ try {
     height: Math.min(sidebar.height, Math.round(img.y + img.height + 70 - sidebar.y)),
   });
 
-  // 6. Light theme.
+  // 6. The Markdown cheat sheet, opened from the view's title bar.
+  await parkMouse(editor);
+  await rpc({ op: 'command', command: 'sidebarNotes.toggleHelp' });
+  await sleep(500);
+  {
+    const sb = await rectOf('.part.sidebar');
+    const helpRect = await notesElementRect('.help');
+    await capture(path.join(outDir, 'markdown-help.png'), {
+      x: sb.x,
+      y: sb.y,
+      width: sb.width,
+      height: Math.min(sb.height, Math.round(helpRect.y + helpRect.height + 16 - sb.y)),
+    });
+  }
+  await rpc({ op: 'command', command: 'sidebarNotes.toggleHelp' });
+
+  // 7. Light theme.
   await parkMouse(editor);
   await rpc({ op: 'config', key: 'workbench.colorTheme', value: 'Default Light Modern' });
   await sleep(1500);

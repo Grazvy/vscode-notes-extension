@@ -6,13 +6,15 @@
 
 ## Highlights
 
-- **Plain Markdown files, in a folder you choose**
 - **Copy/Paste screenshots**
+- **Plain Markdown files, in a folder you choose**
+- **Built-in Markdown cheat sheet**
 
 ![Several notes, a checklist and a pasted screenshot](docs/images/features-dark.png)
 
 <p align="center">
   <img src="docs/images/sidebar-closeup.png" width="390" alt="A pasted screenshot with its Copy / Open / Reveal toolbar">
+  <img src="docs/images/markdown-help.png" width="390" alt="The Markdown cheat sheet">
 </p>
 
 ## Get started
@@ -20,6 +22,7 @@
 1. Install the extension. To use a `.vsix` file, open the Extensions view, click **…**, then **Install from VSIX…**.
 2. Click the **Notes** icon in the activity bar.
 3. Click **Choose Notes Folder…**, then start typing.
+4. Forgot a shortcut? Click **M↓** in the Notes title bar for the Markdown cheat sheet.
 
 ## Settings
 

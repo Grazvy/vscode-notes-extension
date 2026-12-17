@@ -2,6 +2,7 @@ import type { HostMessage, NoteInfo, NotePosition, WebviewMessage } from '../src
 import { getImageResolver, setImageNodeView, setImageResolver } from './extensions';
 import { createImageNodeView } from './imageView';
 import { NoteEditor, type EditorHost } from './noteEditor';
+import { HelpPanel } from './help';
 import { TabBar } from './tabs';
 import { installTooltips } from './tooltip';
 
@@ -41,6 +42,11 @@ const tabs = new TabBar({
     post({ type: 'reorder', folder, ids });
   },
 });
+const help = new HelpPanel(() => {
+  if (activeId) {
+    editors.get(activeId)?.focus();
+  }
+});
 const panes = document.createElement('div');
 panes.className = 'panes';
 const toastEl = document.createElement('div');
@@ -74,7 +80,7 @@ function renderWelcome(message: string): void {
 }
 
 function renderNotesUi(): void {
-  app.replaceChildren(tabs.el, panes, toastEl);
+  app.replaceChildren(tabs.el, panes, help.el, toastEl);
 }
 
 // ---- editors -----------------------------------------------------------------
@@ -333,6 +339,8 @@ window.addEventListener('message', (event: MessageEvent<HostMessage>) => {
       } else if (msg.command === 'renameNote') {
         editors.get(activeId ?? '')?.flush();
         tabs.startRename(activeId);
+      } else if (msg.command === 'toggleHelp') {
+        help.toggle();
       } else if (msg.command === 'deleteNote' && activeId) {
         editors.get(activeId)?.flush();
         post({ type: 'delete', folder, id: activeId });
@@ -345,6 +353,14 @@ window.addEventListener('message', (event: MessageEvent<HostMessage>) => {
     case 'toast':
       showToast(msg.message);
       return;
+  }
+});
+
+// Esc closes the cheat sheet, wherever the focus is.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && help.visible) {
+    e.preventDefault();
+    help.hide();
   }
 });
 
