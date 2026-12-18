@@ -2,7 +2,9 @@
 
 **Notes that sit next to your code, with tabs, plain Markdown files and screenshots you can paste.**
 
-![Jotting down a quick note in the sidebar, next to the code](docs/images/casual-dark.png)
+<p align="center">
+  <img src="docs/images/casual-dark.png" width="600" alt="Jotting down a quick note in the Notes sidebar">
+</p>
 
 ## Highlights
 
@@ -10,11 +12,12 @@
 - **Plain Markdown files, in a folder you choose**
 - **Built-in Markdown cheat sheet**
 
-![Several notes, a checklist and a pasted screenshot](docs/images/features-dark.png)
+<p align="center">
+  <img src="docs/images/features-dark.png" width="600" alt="Several note tabs, a checklist and a pasted screenshot with its Copy / Open / Reveal toolbar">
+</p>
 
 <p align="center">
-  <img src="docs/images/sidebar-closeup.png" width="390" alt="A pasted screenshot with its Copy / Open / Reveal toolbar">
-  <img src="docs/images/markdown-help.png" width="390" alt="The Markdown cheat sheet">
+  <img src="docs/images/markdown-help.png" width="600" alt="The Markdown cheat sheet">
 </p>
 
 ## Get started
@@ -32,7 +35,9 @@
 | `sideNotes.assetsFolder` | The sub-folder for pasted images. Default: `assets`. |
 | `sideNotes.autosaveDelayMs` | How long after your last keystroke a note is saved. Default: `500` ms. |
 
-![Notes - Sidebar Markdown with the light theme](docs/images/features-light.png)
+<p align="center">
+  <img src="docs/images/features-light.png" width="600" alt="Notes - Sidebar Markdown with the light theme">
+</p>
 
 ---
 
