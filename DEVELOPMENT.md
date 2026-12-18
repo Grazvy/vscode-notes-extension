@@ -10,7 +10,8 @@ This extension builds on [Quick Notes](https://github.com/canderis/vscode-quick-
 npm install
 npm run build              # type-check both projects, then bundle into dist/
 npm test                   # unit tests + webview smoke tests (vitest, jsdom)
-npm run test:integration   # runs inside a real VS Code instance
+npm run test:integration   # real VS Code, headless in Docker (needs Docker running)
+npm run test:integration:host  # same tests, but opens a VS Code window on this machine
 npm run watch              # rebuild on change
 npm run package            # build a .vsix
 npm run screenshots        # regenerate docs/images/*.png
@@ -18,10 +19,12 @@ npm run screenshots        # regenerate docs/images/*.png
 
 To try the extension, press **F5** in VS Code. This opens an Extension Development Host. The launch config builds the extension first.
 
-`test:integration` and `screenshots` download a VS Code build unless you point them at an installed one:
+`test:integration` builds a Linux image ([`test/integration/Dockerfile`](test/integration/Dockerfile)) and runs VS Code under a virtual display (Xvfb), so no window opens while you work. The downloaded VS Code is cached in the Docker volume `notes-sidebar-markdown-vscode`.
+
+`test:integration:host` and `screenshots` run on your machine and open a VS Code window. They download a VS Code build unless you point them at an installed one:
 
 ```sh
-VSCODE_EXECUTABLE="/Applications/Visual Studio Code.app/Contents/MacOS/Code" npm run test:integration
+VSCODE_EXECUTABLE="/Applications/Visual Studio Code.app/Contents/MacOS/Code" npm run test:integration:host
 ```
 
 Both scripts run VS Code with a temporary profile and a temporary extensions folder. Your own settings and extensions are not touched.

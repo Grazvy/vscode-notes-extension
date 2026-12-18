@@ -290,12 +290,20 @@ async function capture(file, clip, scale = 1) {
   console.log(`  saved ${path.relative(root, file)}`);
 }
 
-async function windowClip() {
-  // Everything below the title bar (which says "[Extension Development Host]").
-  const title = await rectOf('.part.titlebar');
-  const size = await evalPage('({ w: innerWidth, h: innerHeight })');
-  const top = title ? Math.round(title.y + title.height) : 0;
-  return { x: 0, y: top, width: size.w, height: size.h - top };
+/** How much of the code editor (CSS px) stays visible next to the sidebar, so it reads as a sidebar. */
+const CODE_PEEK = 200;
+
+/** Activity bar + the Notes sidebar + a slice of the code, cut off a little below `bottom`. */
+async function sidebarClip(bottom) {
+  const sb = await rectOf('.part.sidebar');
+  const clampedBottom = Math.min(sb.y + sb.height, Math.round(bottom));
+  return { x: 0, y: sb.y, width: Math.round(sb.x + sb.width + CODE_PEEK), height: clampedBottom - sb.y };
+}
+
+/** sidebarClip ending a little below the visible note's content. */
+async function toolClip(extraBottom = 28) {
+  const content = await notesElementRect('.note-pane:not([hidden]) .ProseMirror');
+  return sidebarClip(content.y + content.height + extraBottom);
 }
 
 // ---- scenario -----------------------------------------------------------------
@@ -336,6 +344,10 @@ try {
     await sleep(1000);
   }
 
+  // The sidebar sash draws a grip in its middle; hide it so it doesn't show in the crops.
+  await evalPage(`document.head.appendChild(Object.assign(document.createElement('style'), {
+    textContent: '.primary-sidebar-sash, .primary-sidebar-sash::before, .primary-sidebar-sash::after { opacity: 0 !important; }' }))`);
+
   // 3. Hero shot: a plain note, mid-sentence, with the caret blinking at the end.
   await selectTab('Monday');
   await rpc({ op: 'command', command: 'notifications.clearAll' });
@@ -347,7 +359,7 @@ try {
     await page.send('Input.insertText', { text: ch });
     await sleep(90);
   }
-  await capture(path.join(outDir, 'casual-dark.png'), await windowClip(), 0.75);
+  await capture(path.join(outDir, 'casual-dark.png'), await toolClip());
 
   // 4. Everything at once: more notes, checklists and a pasted screenshot.
   for (const [name, content] of Object.entries(FEATURE_NOTES)) {
@@ -362,44 +374,29 @@ try {
   await parkMouse(editor);
   await rpc({ op: 'command', command: 'notifications.clearAll' });
   await sleep(500);
-  await capture(path.join(outDir, 'features-dark.png'), await windowClip(), 0.75);
+  {
+    // Hover the pasted screenshot so its Copy / Open / Reveal toolbar shows.
+    const img = await notesElementRect('.note-image img');
+    await mouseMove(img.x + img.width * 0.3, img.y + img.height * 0.7);
+    await sleep(400);
+  }
+  await capture(path.join(outDir, 'features-dark.png'), await toolClip());
 
-  // 5. Close-up of the sidebar with the image toolbar and a tooltip.
-  const copyBtn = await notesElementRect('.note-image-bar button', 'Copy');
-  const img = await notesElementRect('.note-image img');
-  await mouseMove(img.x + img.width / 2, img.y + img.height / 2);
-  await sleep(200);
-  await mouseMove(copyBtn.x + copyBtn.width / 2, copyBtn.y + copyBtn.height / 2);
-  await sleep(600);
-  const sidebar = await rectOf('.part.sidebar');
-  await capture(path.join(outDir, 'sidebar-closeup.png'), {
-    x: sidebar.x,
-    y: sidebar.y,
-    width: sidebar.width,
-    height: Math.min(sidebar.height, Math.round(img.y + img.height + 70 - sidebar.y)),
-  });
-
-  // 6. The Markdown cheat sheet, opened from the view's title bar.
+  // 5. The Markdown cheat sheet, opened from the view's title bar.
   await parkMouse(editor);
   await rpc({ op: 'command', command: 'sideNotes.toggleHelp' });
   await sleep(500);
   {
-    const sb = await rectOf('.part.sidebar');
     const helpRect = await notesElementRect('.help');
-    await capture(path.join(outDir, 'markdown-help.png'), {
-      x: sb.x,
-      y: sb.y,
-      width: sb.width,
-      height: Math.min(sb.height, Math.round(helpRect.y + helpRect.height + 16 - sb.y)),
-    });
+    await capture(path.join(outDir, 'markdown-help.png'), await sidebarClip(helpRect.y + helpRect.height + 16));
   }
   await rpc({ op: 'command', command: 'sideNotes.toggleHelp' });
 
-  // 7. Light theme.
+  // 6. Light theme.
   await parkMouse(editor);
   await rpc({ op: 'config', key: 'workbench.colorTheme', value: 'Default Light Modern' });
   await sleep(1500);
-  await capture(path.join(outDir, 'features-light.png'), await windowClip(), 0.75);
+  await capture(path.join(outDir, 'features-light.png'), await toolClip());
 } finally {
   await rpc({ op: 'finish' }).catch(() => {});
   page.close();

@@ -28,6 +28,8 @@ try {
     extensionDevelopmentPath: root,
     extensionTestsPath: path.join(out, 'suite.js'),
     launchArgs: [
+      // In the Docker image (see Dockerfile) VS Code runs as root under Xvfb.
+      ...(process.env.NSM_IN_CONTAINER ? ['--no-sandbox', '--disable-gpu'] : []),
       '--disable-extensions',
       '--disable-workspace-trust',
       `--user-data-dir=${path.join(tmp, 'user')}`,

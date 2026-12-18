@@ -182,7 +182,8 @@
     "test": "vitest run",
     "package": "npm run typecheck && vsce package",
     "vscode:prepublish": "node esbuild.mjs --production",
-    "test:integration": "node esbuild.mjs && node test/integration/runTest.mjs",
+    "test:integration": "docker build -q -t notes-sidebar-markdown-tests -f test/integration/Dockerfile . && docker run --rm --shm-size=1g -v notes-sidebar-markdown-vscode:/work/.vscode-test notes-sidebar-markdown-tests",
+    "test:integration:host": "node esbuild.mjs && node test/integration/runTest.mjs",
     "screenshots": "node esbuild.mjs && node scripts/screenshots/run.mjs",
     "publish": "npm run typecheck && vsce publish"
   },
